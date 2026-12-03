@@ -100,8 +100,6 @@
             x". A small language model (E5) running on azine's own server compares it with every work's
             subject and mood and brings back the 50 closest, best first, in about a second. Write
             "no gore" or "not about AI" and those works are left out.</span></li>
-          <li><span><strong>Browse what's nearby.</strong> Each category is sorted into groups of similar
-            work, named for what they share.</span></li>
         </ol>
       </div>
     </section>
@@ -114,24 +112,26 @@
         <span class="count">02</span>
       </header>
       <table class="stack">
-        <tr><th>Server</th><td>Python 3.13, FastAPI, uvicorn, SQLAlchemy, Alembic, APScheduler, scikit-learn, PyTorch</td></tr>
+        <tr><th>Server</th><td>Python 3.13, FastAPI, uvicorn, SQLAlchemy, Alembic, APScheduler, scikit-learn, PyTorch, Transformers</td></tr>
         <tr><th>Search</th><td>E5-base-v2 embeddings on the server, no outside API: each work has a subject
           vector (title, creator, year, subjects, synopsis) and a mood vector (tags, tones); a prompt
           scores the average of its cosine similarity to the two, exactly, over every work in the filters,
-          and the 50 closest come back. Vectors are kept on the disk; only new or changed works are encoded</td></tr>
-        <tr><th>Groups</th><td>k-means over TF-IDF embeddings of labels and synopses, each group named from the labels it shares</td></tr>
-        <tr><th>AI</th><td>E5 matches what you type; the Claude API only labels new works. Neither writes what you read.</td></tr>
-        <tr><th>Catalog</th><td>Rolling Stone's 500 Greatest Albums and BBC Music Magazine's classical picks;
-          films from 1940 to 2021, plus festival films (Cannes, Sundance, Toronto, Hong Kong); books
-          from 1850 on; essays from the Longform archive and the National Magazine Awards</td></tr>
+          and the 50 closest come back. Hand-written rules for genres and holidays put chosen works first.
+          Vectors are kept on the disk; only new or changed works are encoded</td></tr>
+        <tr><th>AI</th><td>E5 matches what you type. The Claude API labels new works (genres, subjects,
+          tones, countries) and, when an essay's own blurb is generic, writes a one-sentence summary from its text</td></tr>
+        <tr><th>Catalog</th><td>Albums from Rolling Stone's 500 Greatest, BBC Music Magazine's classical picks,
+          the Grammys, Latin Grammys, Headies, Korean Music Awards and OkayAfrica's 100 best African albums;
+          films from 1940 to 2021, plus festival films (Cannes, Sundance, Toronto, Hong Kong); novels from
+          1810 on from ~20 greatest-novels lists, and every New York Times #1 bestseller since 1976; essays
+          from the Longform archive, the National Magazine Awards, Aeon and other outlets' feeds; plus hand-picked works</td></tr>
         <tr><th>Data</th><td>SQLite on a persistent disk, backed up daily</td></tr>
         <tr><th>Front end</th><td>Server-rendered Jinja pages, vanilla JavaScript, one stylesheet, no build step</td></tr>
         <tr><th>Hosting</th><td>Render (Docker), deployed on every push; azine.io on Cloudflare</td></tr>
         <tr><th>Apps</th><td>An installable web app</td></tr>
-        <tr><th>Sources</th><td>OMDb, Google Books, Open Library, the New York Times (every #1 bestseller since
-          1976, and this week's from its Books API), Penguin Random House's trending books, iTunes Search and
-          Deezer, Substack, Aeon and other essay feeds, the Internet Archive, Wikipedia and Wikidata, and the
-          Art Institute of Chicago's public-domain art</td></tr>
+        <tr><th>Sources</th><td>OMDb, Google Books, Open Library, the New York Times Books API, Penguin Random
+          House's trending books, iTunes Search and Deezer, Substack, Aeon and other essay feeds, the Internet
+          Archive, Wikipedia and Wikidata, and the public-domain art of the Met and the Art Institute of Chicago</td></tr>
       </table>
     </section>
 
