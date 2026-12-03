@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The tab title and what search engines / link previews show -->
   <title>azine · Kenedy Ducheine</title>
-  <meta name="description" content="How azine works: a curated catalog of essays, movies, albums and novels, free of AI slop. The summary, the stack, and the system documents.">
+  <meta name="description" content="How azine works: a curated catalog of essays, movies, albums and books, free of AI slop. The summary, the stack, and the system documents.">
   <meta property="og:title" content="azine · Kenedy Ducheine">
   <meta property="og:description" content="How azine works: the summary, the stack, and the system documents.">
   <!-- the picture in link previews (texts, Slack, LinkedIn). "?v=3": bump it after replacing assets/og.jpg
@@ -27,7 +27,7 @@
     "alternateName": "kenedyducheine",
     "url": "https://kenedyducheine.github.io/",
     "image": "https://kenedyducheine.github.io/assets/og.jpg",
-    "description": "Math and statistics master's student at Georgetown University. Creator of azine, a curated catalog of essays, movies, albums and novels free of AI slop, and Grid Paper Notes, a grid paper notes app for the iPad.",
+    "description": "Math and statistics master's student at Georgetown University. Creator of azine, a curated catalog of essays, movies, albums and books free of AI slop, and Grid Paper Notes, a grid paper notes app for the iPad.",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Georgetown University"
@@ -73,8 +73,8 @@
     <header class="lead">
       <p class="meta"><a class="back" href="index.html">← Projects</a> · 2026 · Python, JavaScript</p>
       <h1>azine</h1>
-      <p>A curated catalog of essays, movies, albums and novels, free of AI slop, for enjoying
-        the skill of essayists, film teams, novelists and musicians.</p>
+      <p>A curated catalog of essays, movies, albums and books, free of AI slop, for enjoying
+        the skill of essayists, film teams, writers and musicians.</p>
       <ul class="tags"><li><a href="https://azine.io">Open azine.io ↗</a></li><li><a href="#documents">The documents ↓</a></li></ul>
     </header>
 
@@ -87,18 +87,19 @@
       </header>
       <div class="body">
         <p>Feeds are built to keep you scrolling, not to help you find anything good. azine is a
-          curated catalog of essays, movies, albums and novels, made for enjoying the skill of
-          essayists, film teams, novelists and musicians. Every work is real, drawn from lists of
+          curated catalog of essays, movies, albums and books, made for enjoying the skill of
+          essayists, film teams, writers and musicians. Every work is real, drawn from lists of
           acclaimed work, mostly from before 2021 (plus festival films from 2022 on), and the catalog
           is the same for everyone. No accounts, no feeds, no influencers, no AI slop.</p>
         <ol class="steps">
-          <li><span><strong>Pick a category.</strong> E, M, A and N sit in the corners of the front page:
-            essays, movies, albums and novels. Click one to open its catalog.</span></li>
+          <li><span><strong>Pick a category.</strong> E, M, A and B sit in the corners of the front page:
+            essays, movies, albums and books. Click one to open its catalog.</span></li>
           <li><span><strong>Pick a time.</strong> A timeline narrows the catalog to when the work was
             made.</span></li>
           <li><span><strong>Say what you want.</strong> Type it into "Vibes", like "I want to read about
-            x". A Claude API call reads it and filters the catalog down to the works that really fit,
-            best first. A wall of art from the Met fills the screen while it runs.</span></li>
+            x". A small language model (E5) running on azine's own server compares it with every work's
+            subject and mood and brings back the 50 closest, best first, in about a second. Write
+            "no gore" or "not about AI" and those works are left out.</span></li>
           <li><span><strong>Browse what's nearby.</strong> Each category is sorted into groups of similar
             work, named for what they share.</span></li>
         </ol>
@@ -113,14 +114,15 @@
         <span class="count">02</span>
       </header>
       <table class="stack">
-        <tr><th>Server</th><td>Python 3.13, FastAPI, uvicorn, SQLAlchemy, Alembic, APScheduler, scikit-learn</td></tr>
-        <tr><th>Search</th><td>Claude Sonnet turns the prompt into a plan; TF-IDF embeddings gather candidates,
-          each part of the prompt getting its share (after Pinterest's PinnerSage); Claude Haiku scores
-          each one, and only a 75%+ fit comes back</td></tr>
-        <tr><th>Groups</th><td>k-means over the same embeddings, each group named from the labels it shares</td></tr>
-        <tr><th>AI</th><td>The Claude API filters the catalog by what you type and labels new works. It never writes what you read.</td></tr>
+        <tr><th>Server</th><td>Python 3.13, FastAPI, uvicorn, SQLAlchemy, Alembic, APScheduler, scikit-learn, PyTorch</td></tr>
+        <tr><th>Search</th><td>E5-base-v2 embeddings on the server, no outside API: each work has a subject
+          vector (title, creator, year, subjects, synopsis) and a mood vector (tags, tones); a prompt
+          scores the average of its cosine similarity to the two, exactly, over every work in the filters,
+          and the 50 closest come back. Vectors are kept on the disk; only new or changed works are encoded</td></tr>
+        <tr><th>Groups</th><td>k-means over TF-IDF embeddings of labels and synopses, each group named from the labels it shares</td></tr>
+        <tr><th>AI</th><td>E5 matches what you type; the Claude API only labels new works. Neither writes what you read.</td></tr>
         <tr><th>Catalog</th><td>Rolling Stone's 500 Greatest Albums and BBC Music Magazine's classical picks;
-          films from 1940 to 2021, plus festival films (Cannes, Sundance, Toronto, Hong Kong); novels
+          films from 1940 to 2021, plus festival films (Cannes, Sundance, Toronto, Hong Kong); books
           from 1850 on; essays from the Longform archive and the National Magazine Awards</td></tr>
         <tr><th>Data</th><td>SQLite on a persistent disk, backed up daily</td></tr>
         <tr><th>Front end</th><td>Server-rendered Jinja pages, vanilla JavaScript, one stylesheet, no build step</td></tr>
