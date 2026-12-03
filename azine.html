@@ -118,8 +118,10 @@
           scores the average of its cosine similarity to the two, exactly, over every work in the filters,
           and the 50 closest come back. Hand-written rules for genres and holidays put chosen works first.
           Vectors are kept on the disk; only new or changed works are encoded</td></tr>
-        <tr><th>AI</th><td>E5 matches what you type. The Claude API labels new works (genres, subjects,
-          tones, countries) and, when an essay's own blurb is generic, writes a one-sentence summary from its text</td></tr>
+        <tr><th>AI</th><td>E5 matches what you type. Claude gives works not hand-labeled in the catalog their
+          subjects and tones (from a fixed list), and movies, albums and books their countries. Where an
+          essay's page has no summary, or only the site's generic one, Claude Haiku writes one sentence
+          from its text</td></tr>
         <tr><th>Catalog</th><td>Albums from Rolling Stone's 500 Greatest, BBC Music Magazine's classical picks,
           the Grammys, Latin Grammys, Headies, Korean Music Awards and OkayAfrica's 100 best African albums;
           films from 1940 to 2021, plus festival films (Cannes, Sundance, Toronto, Hong Kong); novels from
